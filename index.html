@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Robles Magnova Group (RMG) | Arquitectura, Ingeniería y Construcción</title>
+  <!-- Google Fonts: Plus Jakarta Sans / Cormorant Garamond for architectural elegance -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Cinzel:wght@500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              petroleo: '#016E70',      // Verde petróleo principal
+              petroleoHover: '#015759',
+              oliva: '#5E7038',         // Verde oliva para acentos
+              olivaLight: '#71873D',
+              olivaDark: '#394622',
+              navBg: '#031F19',         // Verde oscuro navegación
+              footerBg: '#1b2c1c',      // Verde oliva oscuro footer
+              grayText: '#474747',      // Gris corporativo textos
+              grayLight: '#F8F9FA',     // Fondos cálidos alternos
+              grayBorder: '#E5E7EB',
+              darkSurface: '#0E1714',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cinzel"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Architectural Custom Styling */
+    .hero-video-container {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+    }
+
+    .hero-overlay {
+      background: linear-gradient(180deg, rgba(3, 31, 25, 0.75) 0%, rgba(3, 31, 25, 0.5) 40%, rgba(3, 31, 25, 0.85) 100%);
+    }
+
+    .arch-line {
+      position: relative;
+    }
+
+    .arch-line::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 48px;
+      height: 2px;
+      background-color: #016E70;
+    }
+
+    .gallery-img-container {
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .gallery-img-container img {
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .gallery-img-container:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Modal preview */
+    .modal-active {
+      display: flex !important;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-brand-grayText font-sans antialiased selection:bg-brand-petroleo selection:text-white">
+  <!-- ========================================================= -->
+  <!-- 2. BARRA DE NAVEGACIÓN STICKY -->
+  <!-- ========================================================= -->
+  <header
+    class="fixed top-0 left-0 right-0 z-50 bg-brand-navBg/95 backdrop-blur-md border-b border-white/10 transition-all duration-300"
+    id="mainHeader">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Logo RMG -->
+      <a class="flex items-center gap-3 group" href="#inicio">
+        <div class="flex items-center gap-3">
+          <!-- Monograma SVG extraído del manual corporativo con colores oficiales -->
+          <div class="w-10 h-10 flex-shrink-0">
+            <svg class="w-full h-full" fill="none" viewbox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <rect fill="#031F19" height="120" rx="4" width="120"></rect>
+              <!-- Elemento estilizado RMG -->
+              <path
+                d="M26 94V26H64C78 26 86 34 86 46C86 56 80 63 70 66L92 94H74L54 68H42V94H26ZM42 54H62C69 54 73 50 73 45C73 40 69 38 62 38H42V54Z"
+                fill="#016E70"></path>
+              <path d="M52 38C58 28 66 22 78 22C88 22 96 28 98 38L92 50C88 42 84 36 78 36C70 36 64 44 60 54L52 38Z"
+                fill="#5E7038"></path>
+              <circle cx="86" cy="30" fill="#AEB737" r="5"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-baseline tracking-wider">
+              <span class="text-white font-bold text-lg tracking-tight">ROBLES</span>
+              <span class="text-brand-olivaLight font-medium text-lg ml-1.5 tracking-tight">MAGNOVA</span>
+            </div>
+            <span class="text-[10px] tracking-[0.25em] text-gray-300 font-light uppercase -mt-0.5">GROUP • RMG</span>
+          </div>
+        </div>
+      </a>
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden md:flex items-center space-x-10 text-sm font-medium">
+        <a class="text-white/90 hover:text-white transition-colors duration-200 hover:border-b-2 hover:border-brand-petroleo py-1"
+          href="#inicio">Inicio</a>
+        <a class="text-white/75 hover:text-white transition-colors duration-200 hover:border-b-2 hover:border-brand-petroleo py-1"
+          href="#servicios">Servicios</a>
+        <a class="text-white/75 hover:text-white transition-colors duration-200 hover:border-b-2 hover:border-brand-petroleo py-1"
+          href="#galeria">Galería</a>
+        <a class="text-white/75 hover:text-white transition-colors duration-200 hover:border-b-2 hover:border-brand-petroleo py-1"
+          href="#nosotros">Nosotros</a>
+        <a class="text-white/75 hover:text-white transition-colors duration-200 hover:border-b-2 hover:border-brand-petroleo py-1"
+          href="#metodologia">Metodología</a>
+        <a class="text-white/75 hover:text-white transition-colors duration-200 hover:border-b-2 hover:border-brand-petroleo py-1"
+          href="#contacto">Contacto</a>
+      </nav>
+      <!-- CTA Button -->
+      <div class="hidden md:block">
+        <a class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold tracking-wide text-white bg-brand-petroleo hover:bg-brand-petroleoHover transition-all duration-300 shadow-sm rounded-none border border-brand-petroleo hover:shadow-lg"
+          href="#contacto">
+          Cotizar proyecto
+          <i class="w-4 h-4 ml-1.5" data-lucide="arrow-up-right"></i>
+        </a>
+      </div>
+      <!-- Mobile Hamburger Button -->
+      <div class="md:hidden">
+        <button aria-label="Abrir Menú" class="p-2 text-white hover:text-brand-oliva focus:outline-none"
+          id="mobileMenuBtn">
+          <i class="w-6 h-6" data-lucide="menu" id="menuIcon"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Dropdown Menu -->
+    <div class="hidden md:hidden bg-brand-navBg border-b border-white/10 px-6 py-6 space-y-4" id="mobileMenu">
+      <a class="block text-white text-base font-medium py-2 border-b border-white/5 mobile-link"
+        href="#inicio">Inicio</a>
+      <a class="block text-white/80 hover:text-white text-base font-medium py-2 border-b border-white/5 mobile-link"
+        href="#servicios">Servicios</a>
+      <a class="block text-white/80 hover:text-white text-base font-medium py-2 border-b border-white/5 mobile-link"
+        href="#galeria">Galería</a>
+      <a class="block text-white/80 hover:text-white text-base font-medium py-2 border-b border-white/5 mobile-link"
+        href="#nosotros">Nosotros</a>
+      <a class="block text-white/80 hover:text-white text-base font-medium py-2 border-b border-white/5 mobile-link"
+        href="#metodologia">Metodología</a>
+      <a class="block text-white/80 hover:text-white text-base font-medium py-2 border-b border-white/5 mobile-link"
+        href="#contacto">Contacto</a>
+      <div class="pt-2">
+        <a class="w-full text-center block px-6 py-3 font-semibold text-white bg-brand-petroleo hover:bg-brand-petroleoHover mobile-link"
+          href="#contacto">
+          Cotizar proyecto
+        </a>
+      </div>
+    </div>
+  </header>
+  <!-- ========================================================= -->
+  <!-- 3. SECCIÓN PRINCIPAL (HERO) -->
+  <!-- ========================================================= -->
+  <section class="hero-video-container relative flex items-center justify-center overflow-hidden" id="inicio">
+    <!-- Cinematic Video Background (Modern architectural residence showcase) -->
+    <video autoplay="" class="absolute inset-0 w-full h-full object-cover z-0" loop="" muted="" playsinline="">
+      <source
+        src="https://assets.mixkit.co/videos/preview/mixkit-modern-apartment-interior-living-room-with-large-windows-41586-large.mp4"
+        type="video/mp4" />
+      <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+        type="video/mp4" />
+    </video>
+    <!-- Semitransparent Dark Architectural Overlay (Preserves Nav Tone) -->
+    <div class="absolute inset-0 hero-overlay z-10"></div>
+    <!-- Architectural Grid Background Lines for High-End Construction Look -->
+    <div class="absolute inset-0 z-10 pointer-events-none opacity-20">
+      <div class="max-w-[1440px] h-full mx-auto grid grid-cols-6 border-x border-white/20">
+        <div class="border-r border-white/10 h-full"></div>
+        <div class="border-r border-white/10 h-full"></div>
+        <div class="border-r border-white/10 h-full"></div>
+        <div class="border-r border-white/10 h-full"></div>
+        <div class="border-r border-white/10 h-full"></div>
+      </div>
+    </div>
+    <!-- Centered Hero Content -->
+    <div class="relative z-20 max-w-4xl mx-auto px-6 text-center text-white mt-12">
+      <div
+        class="inline-flex items-center gap-2 px-3 py-1.5 mb-6 border border-white/20 bg-black/30 backdrop-blur-sm text-xs font-medium tracking-widest uppercase text-brand-olivaLight">
+        <span class="w-2 h-2 rounded-full bg-brand-petroleo"></span>
+        República Dominicana • Arquitectura &amp; Construcción
+      </div>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tight leading-[1.1] mb-6">
+        Edificamos ideas,<br />
+        <span
+          class="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-gray-200">construimos
+          sueños</span>
+      </h1>
+      <p class="text-base sm:text-lg md:text-xl text-gray-300 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+        Soluciones integrales de ingeniería, diseño arquitectónico y construcción de alto estándar con rigor técnico y
+        transparencia.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a class="w-full sm:w-auto px-8 py-4 bg-brand-petroleo hover:bg-brand-petroleoHover text-white font-semibold text-sm tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 border border-brand-petroleo"
+          href="#servicios">
+          Descubrir soluciones
+          <i class="w-4 h-4" data-lucide="chevron-down"></i>
+        </a>
+        <a class="w-full sm:w-auto px-8 py-4 bg-transparent hover:bg-white/10 text-white font-semibold text-sm tracking-wider uppercase transition-all duration-300 border border-white/40 flex items-center justify-center"
+          href="#contacto">
+          Iniciar cotización
+        </a>
+      </div>
+    </div>
+    <!-- Scroll Indicator -->
+    <div
+      class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-white/60 flex flex-col items-center gap-2 text-xs tracking-widest uppercase">
+      <span>Desplazar</span>
+      <div class="w-5 h-8 border border-white/40 rounded-full flex justify-center p-1">
+        <div class="w-1 h-2 bg-brand-petroleo rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+  <!-- ========================================================= -->
+  <!-- 4. SECCIÓN DE SERVICIOS -->
+  <!-- ========================================================= -->
+  <section class="py-28 bg-white relative" id="servicios">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <!-- Section Header -->
+      <div class="max-w-2xl mb-16">
+        <div class="flex items-center gap-3 text-brand-oliva font-semibold text-xs tracking-widest uppercase mb-3">
+          <span class="w-8 h-[2px] bg-brand-petroleo"></span>
+          Áreas de Especialización
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 tracking-tight mb-4">
+          Soluciones para cada proyecto
+        </h2>
+        <p class="text-base sm:text-lg text-brand-grayText leading-relaxed font-normal">
+          Ofrecemos soluciones integrales de diseño, construcción y gestión de proyectos, acompañando a nuestros
+          clientes desde la conceptualización hasta la ejecución.
+        </p>
+      </div>
+      <!-- Services Grid: 2 rows of 3 columns on desktop -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Servicio 1: Construcción residencial -->
+        <div
+          class="group bg-brand-grayLight border border-brand-grayBorder hover:border-brand-petroleo/60 transition-all duration-300 flex flex-col">
+          <div class="relative overflow-hidden aspect-[16/10] bg-gray-200">
+            <img alt="Construcción residencial de lujo"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+            <div
+              class="absolute top-4 left-4 bg-brand-navBg/90 text-white text-[11px] font-semibold px-3 py-1 uppercase tracking-widest">
+              01 • Residencial
+            </div>
+          </div>
+          <div class="p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-petroleo transition-colors">
+                Construcción residencial
+              </h3>
+              <p class="text-sm text-brand-grayText leading-relaxed">
+                Construcción de viviendas unifamiliares, villas, apartamentos y complejos residenciales, adaptados a las
+                necesidades y preferencias de cada cliente.
+              </p>
+            </div>
+            <div
+              class="pt-6 mt-6 border-t border-gray-200/80 flex items-center justify-between text-xs font-semibold text-brand-petroleo tracking-wide uppercase">
+              <span>Especificaciones técnicas</span>
+              <i class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" data-lucide="arrow-right"></i>
+            </div>
+          </div>
+        </div>
+        <!-- Servicio 2: Construcción comercial -->
+        <div
+          class="group bg-brand-grayLight border border-brand-grayBorder hover:border-brand-petroleo/60 transition-all duration-300 flex flex-col">
+          <div class="relative overflow-hidden aspect-[16/10] bg-gray-200">
+            <img alt="Construcción comercial y corporativa"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+            <div
+              class="absolute top-4 left-4 bg-brand-navBg/90 text-white text-[11px] font-semibold px-3 py-1 uppercase tracking-widest">
+              02 • Comercial
+            </div>
+          </div>
+          <div class="p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-petroleo transition-colors">
+                Construcción comercial
+              </h3>
+              <p class="text-sm text-brand-grayText leading-relaxed">
+                Desarrollo y construcción de locales comerciales, oficinas, plazas, edificios corporativos y espacios
+                empresariales.
+              </p>
+            </div>
+            <div
+              class="pt-6 mt-6 border-t border-gray-200/80 flex items-center justify-between text-xs font-semibold text-brand-petroleo tracking-wide uppercase">
+              <span>Espacios corporativos</span>
+              <i class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" data-lucide="arrow-right"></i>
+            </div>
+          </div>
+        </div>
+        <!-- Servicio 3: Obras civiles e infraestructura -->
+        <div
+          class="group bg-brand-grayLight border border-brand-grayBorder hover:border-brand-petroleo/60 transition-all duration-300 flex flex-col">
+          <div class="relative overflow-hidden aspect-[16/10] bg-gray-200">
+            <img alt="Obras civiles e ingeniería"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+            <div
+              class="absolute top-4 left-4 bg-brand-navBg/90 text-white text-[11px] font-semibold px-3 py-1 uppercase tracking-widest">
+              03 • Infraestructura
+            </div>
+          </div>
+          <div class="p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-petroleo transition-colors">
+                Obras civiles e infraestructura
+              </h3>
+              <p class="text-sm text-brand-grayText leading-relaxed">
+                Ejecutamos proyectos de infraestructura, urbanización, pavimentación, obras de drenaje y
+                acondicionamiento de terrenos.
+              </p>
+            </div>
+            <div
+              class="pt-6 mt-6 border-t border-gray-200/80 flex items-center justify-between text-xs font-semibold text-brand-petroleo tracking-wide uppercase">
+              <span>Ingeniería pesada</span>
+              <i class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" data-lucide="arrow-right"></i>
+            </div>
+          </div>
+        </div>
+        <!-- Servicio 4: Diseño arquitectónico -->
+        <div
+          class="group bg-brand-grayLight border border-brand-grayBorder hover:border-brand-petroleo/60 transition-all duration-300 flex flex-col">
+          <div class="relative overflow-hidden aspect-[16/10] bg-gray-200">
+            <img alt="Diseño arquitectónico y planos"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+            <div
+              class="absolute top-4 left-4 bg-brand-navBg/90 text-white text-[11px] font-semibold px-3 py-1 uppercase tracking-widest">
+              04 • Arquitectura
+            </div>
+          </div>
+          <div class="p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-petroleo transition-colors">
+                Diseño arquitectónico
+              </h3>
+              <p class="text-sm text-brand-grayText leading-relaxed">
+                Desarrollo de planos, propuestas arquitectónicas, distribución de espacios y diseños personalizados para
+                proyectos residenciales y comerciales.
+              </p>
+            </div>
+            <div
+              class="pt-6 mt-6 border-t border-gray-200/80 flex items-center justify-between text-xs font-semibold text-brand-petroleo tracking-wide uppercase">
+              <span>Planos y renders 3D</span>
+              <i class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" data-lucide="arrow-right"></i>
+            </div>
+          </div>
+        </div>
+        <!-- Servicio 5: Remodelaciones y ampliaciones -->
+        <div
+          class="group bg-brand-grayLight border border-brand-grayBorder hover:border-brand-petroleo/60 transition-all duration-300 flex flex-col">
+          <div class="relative overflow-hidden aspect-[16/10] bg-gray-200">
+            <img alt="Remodelaciones y ampliaciones modernas"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+            <div
+              class="absolute top-4 left-4 bg-brand-navBg/90 text-white text-[11px] font-semibold px-3 py-1 uppercase tracking-widest">
+              05 • Remodelación
+            </div>
+          </div>
+          <div class="p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-petroleo transition-colors">
+                Remodelaciones y ampliaciones
+              </h3>
+              <p class="text-sm text-brand-grayText leading-relaxed">
+                Transformación, modernización y ampliación de viviendas, oficinas y establecimientos comerciales con
+                acabados de primera.
+              </p>
+            </div>
+            <div
+              class="pt-6 mt-6 border-t border-gray-200/80 flex items-center justify-between text-xs font-semibold text-brand-petroleo tracking-wide uppercase">
+              <span>Modernización de espacios</span>
+              <i class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" data-lucide="arrow-right"></i>
+            </div>
+          </div>
+        </div>
+        <!-- Servicio 6: Gestión y supervisión de proyectos -->
+        <div
+          class="group bg-brand-grayLight border border-brand-grayBorder hover:border-brand-petroleo/60 transition-all duration-300 flex flex-col">
+          <div class="relative overflow-hidden aspect-[16/10] bg-gray-200">
+            <img alt="Gestión y supervisión técnica de obra"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+            <div
+              class="absolute top-4 left-4 bg-brand-navBg/90 text-white text-[11px] font-semibold px-3 py-1 uppercase tracking-widest">
+              06 • Supervisión
+            </div>
+          </div>
+          <div class="p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-petroleo transition-colors">
+                Gestión y supervisión de proyectos
+              </h3>
+              <p class="text-sm text-brand-grayText leading-relaxed">
+                Planificación, coordinación y supervisión de obras, procurando el cumplimiento de los estándares de
+                calidad, presupuestos y plazos establecidos.
+              </p>
+            </div>
+            <div
+              class="pt-6 mt-6 border-t border-gray-200/80 flex items-center justify-between text-xs font-semibold text-brand-petroleo tracking-wide uppercase">
+              <span>Control de calidad y plazos</span>
+              <i class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" data-lucide="arrow-right"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ========================================================= -->
+  <!-- 5. SECCIÓN DE GALERÍA -->
+  <!-- ========================================================= -->
+  <section class="py-28 bg-[#F5F6F7] border-y border-brand-grayBorder" id="galeria">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div>
+          <div class="flex items-center gap-3 text-brand-oliva font-semibold text-xs tracking-widest uppercase mb-3">
+            <span class="w-8 h-[2px] bg-brand-petroleo"></span>
+            Portafolio Visual
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 tracking-tight">
+            Espacios que inspiran
+          </h2>
+        </div>
+        <div class="bg-white/80 border border-gray-300 px-4 py-2 text-xs text-brand-grayText max-w-md">
+          <p><span class="font-semibold text-brand-petroleo">Nota:</span> Fotografías mostradas como referencias de
+            estilo y tipología arquitectónica de RMG.</p>
+        </div>
+      </div>
+      <!-- Architectural Gallery Grid: 2 rows of 3 columns with minimal spacing -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Project 1: Vivienda residencial moderna -->
+        <div class="gallery-card relative group cursor-pointer overflow-hidden bg-gray-900"
+          onclick="openModal('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=1600&amp;q=85', 'Vivienda Residencial Moderna', 'Diseño bioclimático con amplias aperturas, iluminación natural y acabados en concreto visto y madera tropical.')">
+          <div class="gallery-img-container">
+            <img alt="Vivienda residencial moderna" class="w-full h-full object-cover"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-navBg/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end text-white">
+            <span class="text-xs uppercase tracking-widest text-brand-olivaLight font-semibold">Residencial</span>
+            <h4 class="text-lg font-bold">Vivienda Residencial Moderna</h4>
+            <p class="text-xs text-gray-300 mt-1">Estructura de líneas puras con iluminación zenital.</p>
+            <div class="mt-3 inline-flex items-center text-xs font-medium text-white/90 gap-1.5">
+              <span>Ver en tamaño completo</span>
+              <i class="w-3.5 h-3.5" data-lucide="maximize-2"></i>
+            </div>
+          </div>
+        </div>
+        <!-- Project 2: Villa contemporánea -->
+        <div class="gallery-card relative group cursor-pointer overflow-hidden bg-gray-900"
+          onclick="openModal('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&amp;fit=crop&amp;w=1600&amp;q=85', 'Villa Contemporánea', 'Integración armónica con el entorno tropical, terrazas voladizas y piscina tipo infinity.')">
+          <div class="gallery-img-container">
+            <img alt="Villa contemporánea" class="w-full h-full object-cover"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-navBg/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end text-white">
+            <span class="text-xs uppercase tracking-widest text-brand-olivaLight font-semibold">Residencial de
+              Lujo</span>
+            <h4 class="text-lg font-bold">Villa Contemporánea</h4>
+            <p class="text-xs text-gray-300 mt-1">Acabados en piedra natural, microcemento y carpintería de alta gama.
+            </p>
+            <div class="mt-3 inline-flex items-center text-xs font-medium text-white/90 gap-1.5">
+              <span>Ver en tamaño completo</span>
+              <i class="w-3.5 h-3.5" data-lucide="maximize-2"></i>
+            </div>
+          </div>
+        </div>
+        <!-- Project 3: Edificio de apartamentos -->
+        <div class="gallery-card relative group cursor-pointer overflow-hidden bg-gray-900"
+          onclick="openModal('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&amp;fit=crop&amp;w=1600&amp;q=85', 'Edificio de Apartamentos', 'Desarrollo multifamiliar de mediana densidad con balcones ajardinados y eficiencia energética.')">
+          <div class="gallery-img-container">
+            <img alt="Edificio de apartamentos" class="w-full h-full object-cover"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-navBg/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end text-white">
+            <span class="text-xs uppercase tracking-widest text-brand-olivaLight font-semibold">Multifamiliar</span>
+            <h4 class="text-lg font-bold">Edificio de Apartamentos</h4>
+            <p class="text-xs text-gray-300 mt-1">Concepción volumétrica contemporánea para densidad urbana equilibrada.
+            </p>
+            <div class="mt-3 inline-flex items-center text-xs font-medium text-white/90 gap-1.5">
+              <span>Ver en tamaño completo</span>
+              <i class="w-3.5 h-3.5" data-lucide="maximize-2"></i>
+            </div>
+          </div>
+        </div>
+        <!-- Project 4: Edificio comercial -->
+        <div class="gallery-card relative group cursor-pointer overflow-hidden bg-gray-900"
+          onclick="openModal('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=1600&amp;q=85', 'Edificio Comercial y Corporativo', 'Estructuras modulares vidriadas para oficinas corporativas de alto rendimiento.')">
+          <div class="gallery-img-container">
+            <img alt="Edificio comercial" class="w-full h-full object-cover"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-navBg/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end text-white">
+            <span class="text-xs uppercase tracking-widest text-brand-olivaLight font-semibold">Comercial</span>
+            <h4 class="text-lg font-bold">Edificio Comercial</h4>
+            <p class="text-xs text-gray-300 mt-1">Fachada ventilada con control térmico y flexibilidad de plantas
+              libres.</p>
+            <div class="mt-3 inline-flex items-center text-xs font-medium text-white/90 gap-1.5">
+              <span>Ver en tamaño completo</span>
+              <i class="w-3.5 h-3.5" data-lucide="maximize-2"></i>
+            </div>
+          </div>
+        </div>
+        <!-- Project 5: Diseño de interiores -->
+        <div class="gallery-card relative group cursor-pointer overflow-hidden bg-gray-900"
+          onclick="openModal('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&amp;fit=crop&amp;w=1600&amp;q=85', 'Diseño de Interiores', 'Propuesta de interiorismo minimalista con iluminación arquitectónica cálida y texturas orgánicas.')">
+          <div class="gallery-img-container">
+            <img alt="Diseño de interiores" class="w-full h-full object-cover"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-navBg/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end text-white">
+            <span class="text-xs uppercase tracking-widest text-brand-olivaLight font-semibold">Interiorismo</span>
+            <h4 class="text-lg font-bold">Diseño de Interiores</h4>
+            <p class="text-xs text-gray-300 mt-1">Espacios continuos que dialogan con la arquitectura exterior.</p>
+            <div class="mt-3 inline-flex items-center text-xs font-medium text-white/90 gap-1.5">
+              <span>Ver en tamaño completo</span>
+              <i class="w-3.5 h-3.5" data-lucide="maximize-2"></i>
+            </div>
+          </div>
+        </div>
+        <!-- Project 6: Proyecto de construcción arquitectónica -->
+        <div class="gallery-card relative group cursor-pointer overflow-hidden bg-gray-900"
+          onclick="openModal('https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&amp;fit=crop&amp;w=1600&amp;q=85', 'Proyecto de Construcción Arquitectónica', 'Ejecución estructural de vanguardia combinando hormigón armado, perfiles de acero y mampostería técnica.')">
+          <div class="gallery-img-container">
+            <img alt="Proyecto de construcción arquitectónica" class="w-full h-full object-cover"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-navBg/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end text-white">
+            <span class="text-xs uppercase tracking-widest text-brand-olivaLight font-semibold">Ingeniería</span>
+            <h4 class="text-lg font-bold">Construcción Arquitectónica</h4>
+            <p class="text-xs text-gray-300 mt-1">Procesos de obra con estricto control de calidad y tolerancias
+              milimétricas.</p>
+            <div class="mt-3 inline-flex items-center text-xs font-medium text-white/90 gap-1.5">
+              <span>Ver en tamaño completo</span>
+              <i class="w-3.5 h-3.5" data-lucide="maximize-2"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Modal Lightbox for Gallery Image Viewing -->
+  <div class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4 backdrop-blur-md" id="galleryModal"
+    onclick="closeModal()">
+    <div class="relative max-w-5xl w-full bg-brand-navBg border border-white/20 p-2 sm:p-4 text-white"
+      onclick="event.stopPropagation()">
+      <button class="absolute -top-12 right-0 sm:top-4 sm:right-4 text-white/70 hover:text-white p-2"
+        onclick="closeModal()">
+        <i class="w-6 h-6" data-lucide="x"></i>
+      </button>
+      <div class="overflow-hidden bg-black/40 aspect-[16/10] max-h-[70vh]">
+        <img alt="Vista ampliada" class="w-full h-full object-contain" id="modalImg" src="" />
+      </div>
+      <div class="p-6 bg-brand-navBg">
+        <h3 class="text-xl font-bold text-white mb-2" id="modalTitle"></h3>
+        <p class="text-sm text-gray-300 leading-relaxed font-light" id="modalDesc"></p>
+        <span class="inline-block mt-3 text-[11px] uppercase tracking-wider text-brand-olivaLight">Referencia
+          Arquitectónica • Robles Magnova Group</span>
+      </div>
+    </div>
+  </div>
+  <!-- ========================================================= -->
+  <!-- 6. SECCIÓN NOSOTROS -->
+  <!-- ========================================================= -->
+  <section class="py-28 bg-white relative" id="nosotros">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <!-- Introducción de la Empresa -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
+        <div class="lg:col-span-6">
+          <div class="flex items-center gap-3 text-brand-oliva font-semibold text-xs tracking-widest uppercase mb-3">
+            <span class="w-8 h-[2px] bg-brand-petroleo"></span>
+            Nuestra Identidad
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 tracking-tight mb-6">
+            Conoce a Robles Magnova Group
+          </h2>
+          <div class="space-y-4 text-base sm:text-lg text-brand-grayText leading-relaxed">
+            <p>
+              <strong class="font-semibold text-gray-900">Robles Magnova Group</strong> nace con el propósito de
+              transformar ideas en proyectos que aporten valor, funcionalidad y bienestar. Somos una empresa dedicada al
+              diseño, la construcción y la gestión de proyectos, orientada a ofrecer soluciones adaptadas a las
+              necesidades de cada cliente.
+            </p>
+            <p class="text-gray-600">
+              Creemos que toda gran construcción comienza con una buena planificación, una comunicación transparente y
+              un compromiso genuino con la calidad.
+            </p>
+          </div>
+          <div class="mt-8 pt-8 border-t border-brand-grayBorder grid grid-cols-2 gap-6">
+            <div>
+              <span class="block text-3xl font-extrabold text-brand-petroleo font-serif">100%</span>
+              <span class="text-xs uppercase tracking-wider text-brand-grayText font-semibold">Compromiso Técnico</span>
+            </div>
+            <div>
+              <span class="block text-3xl font-extrabold text-brand-oliva font-serif">R.D.</span>
+              <span class="text-xs uppercase tracking-wider text-brand-grayText font-semibold">Alcance Nacional</span>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 relative">
+          <div class="relative bg-brand-grayLight border border-brand-grayBorder p-2">
+            <img alt="Ingenieros y arquitectos supervisando obra" class="w-full h-auto object-cover"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+            <div
+              class="absolute -bottom-6 -left-6 bg-brand-navBg text-white p-6 max-w-xs border border-white/10 hidden sm:block shadow-xl">
+              <p class="text-xs tracking-widest uppercase text-brand-olivaLight font-semibold mb-1">Criterio
+                Constructivo</p>
+              <p class="text-sm font-light text-gray-200">"Diseñamos y construimos con la precisión técnica que merece
+                cada inversión."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Nuestros Fundadores -->
+      <div class="mb-24">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight mb-2">Nuestros fundadores</h3>
+          <p class="text-xs sm:text-sm text-gray-500 uppercase tracking-widest font-semibold">
+            Equipo directivo provisional • Perfiles de ejemplo
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Fundador 1 -->
+          <div class="bg-brand-grayLight border border-brand-grayBorder group">
+            <div class="relative overflow-hidden aspect-[4/5] bg-gray-200">
+              <img alt="Ing. Carlos Robles M."
+                class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500"
+                src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+              <div
+                class="absolute top-3 right-3 bg-brand-navBg text-white text-[10px] px-2 py-0.5 tracking-wider uppercase">
+                Ejemplo</div>
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="text-lg font-bold text-gray-900">Ing. Carlos Robles Morales</h4>
+              <p class="text-xs font-semibold uppercase tracking-wider text-brand-petroleo mt-1">Socio Fundador &amp;
+                Director de Operaciones</p>
+              <p class="text-xs text-brand-grayText mt-3 font-normal leading-relaxed">
+                Ingeniero Civil con especialidad en gerencia de proyectos de infraestructura y control de calidad
+                constructiva.
+              </p>
+            </div>
+          </div>
+          <!-- Fundador 2 -->
+          <div class="bg-brand-grayLight border border-brand-grayBorder group">
+            <div class="relative overflow-hidden aspect-[4/5] bg-gray-200">
+              <img alt="Arq. Laura Magnova P."
+                class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500"
+                src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+              <div
+                class="absolute top-3 right-3 bg-brand-navBg text-white text-[10px] px-2 py-0.5 tracking-wider uppercase">
+                Ejemplo</div>
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="text-lg font-bold text-gray-900">Arq. Laura Magnova Peña</h4>
+              <p class="text-xs font-semibold uppercase tracking-wider text-brand-petroleo mt-1">Socia Fundadora &amp;
+                Directora de Diseño</p>
+              <p class="text-xs text-brand-grayText mt-3 font-normal leading-relaxed">
+                Arquitecta enfocada en diseño sostenible, bioarquitectura moderna y desarrollo de espacios residenciales
+                de lujo.
+              </p>
+            </div>
+          </div>
+          <!-- Fundador 3 -->
+          <div class="bg-brand-grayLight border border-brand-grayBorder group">
+            <div class="relative overflow-hidden aspect-[4/5] bg-gray-200">
+              <img alt="Ing. Manuel Gómez R."
+                class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500"
+                src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+              <div
+                class="absolute top-3 right-3 bg-brand-navBg text-white text-[10px] px-2 py-0.5 tracking-wider uppercase">
+                Ejemplo</div>
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="text-lg font-bold text-gray-900">Ing. Manuel Gómez Reyes</h4>
+              <p class="text-xs font-semibold uppercase tracking-wider text-brand-petroleo mt-1">Socio Fundador &amp;
+                Director Técnico</p>
+              <p class="text-xs text-brand-grayText mt-3 font-normal leading-relaxed">
+                Especialista en cálculo estructural, planificación financiera de obras civiles y supervisión de campo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Misión, Visión y Valores -->
+      <div class="border-t border-brand-grayBorder pt-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Misión & Visión (Left Column) -->
+          <div class="lg:col-span-5 space-y-8">
+            <!-- Misión -->
+            <div class="bg-brand-grayLight p-8 border-l-4 border-brand-petroleo">
+              <div class="flex items-center gap-3 mb-3">
+                <div
+                  class="w-8 h-8 rounded-none bg-brand-petroleo/10 text-brand-petroleo flex items-center justify-center">
+                  <i class="w-5 h-5" data-lucide="target"></i>
+                </div>
+                <h4 class="text-xl font-bold text-gray-900">Misión</h4>
+              </div>
+              <p class="text-sm text-brand-grayText leading-relaxed">
+                Desarrollar soluciones integrales de diseño y construcción que respondan a las necesidades de nuestros
+                clientes, mediante una gestión responsable, transparente y comprometida con la calidad.
+              </p>
+            </div>
+            <!-- Visión -->
+            <div class="bg-brand-grayLight p-8 border-l-4 border-brand-oliva">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-8 h-8 rounded-none bg-brand-oliva/10 text-brand-oliva flex items-center justify-center">
+                  <i class="w-5 h-5" data-lucide="compass"></i>
+                </div>
+                <h4 class="text-xl font-bold text-gray-900">Visión</h4>
+              </div>
+              <p class="text-sm text-brand-grayText leading-relaxed">
+                Consolidarnos como una empresa referente en el sector de la construcción, reconocida por su
+                responsabilidad, innovación, calidad y capacidad para transformar ideas en proyectos de valor.
+              </p>
+            </div>
+          </div>
+          <!-- Valores Corporativos (Right Column) -->
+          <div class="lg:col-span-7 bg-[#FAFBFB] p-8 lg:p-10 border border-brand-grayBorder">
+            <div class="flex items-center gap-3 mb-8">
+              <div class="w-8 h-8 bg-brand-navBg text-white flex items-center justify-center">
+                <i class="w-5 h-5" data-lucide="shield-check"></i>
+              </div>
+              <h4 class="text-xl font-bold text-gray-900">Nuestros Valores</h4>
+            </div>
+            <!-- 8 Corporate Values -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-6">
+              <!-- Valor 1 -->
+              <div
+                class="p-4 bg-white border border-gray-200/80 text-center hover:border-brand-petroleo transition-colors">
+                <i class="w-6 h-6 mx-auto mb-2 text-brand-petroleo" data-lucide="scale"></i>
+                <h5 class="text-sm font-bold text-gray-900">Integridad</h5>
+              </div>
+              <!-- Valor 2 -->
+              <div
+                class="p-4 bg-white border border-gray-200/80 text-center hover:border-brand-petroleo transition-colors">
+                <i class="w-6 h-6 mx-auto mb-2 text-brand-oliva" data-lucide="award"></i>
+                <h5 class="text-sm font-bold text-gray-900">Responsabilidad</h5>
+              </div>
+              <!-- Valor 3 -->
+              <div
+                class="p-4 bg-white border border-gray-200/80 text-center hover:border-brand-petroleo transition-colors">
+                <i class="w-6 h-6 mx-auto mb-2 text-brand-petroleo" data-lucide="check-circle-2"></i>
+                <h5 class="text-sm font-bold text-gray-900">Calidad</h5>
+              </div>
+              <!-- Valor 4 -->
+              <div
+                class="p-4 bg-white border border-gray-200/80 text-center hover:border-brand-petroleo transition-colors">
+                <i class="w-6 h-6 mx-auto mb-2 text-brand-oliva" data-lucide="eye"></i>
+                <h5 class="text-sm font-bold text-gray-900">Transparencia</h5>
+              </div>
+              <!-- Valor 5 -->
+              <div
+                class="p-4 bg-white border border-gray-200/80 text-center hover:border-brand-petroleo transition-colors">
+                <i class="w-6 h-6 mx-auto mb-2 text-brand-petroleo" data-lucide="lightbulb"></i>
+                <h5 class="text-sm font-bold text-gray-900">Innovación</h5>
+              </div>
+              <!-- Valor 6 -->
+              <div
+                class="p-4 bg-white border border-gray-200/80 text-center hover:border-brand-petroleo transition-colors">
+                <i class="w-6 h-6 mx-auto mb-2 text-brand-oliva" data-lucide="users"></i>
+                <h5 class="text-sm font-bold text-gray-900">Trabajo en equipo</h5>
+              </div>
+              <!-- Valor 7 -->
+              <div
+                class="p-4 bg-white border border-gray-200/80 text-center hover:border-brand-petroleo transition-colors">
+                <i class="w-6 h-6 mx-auto mb-2 text-brand-petroleo" data-lucide="heart-handshake"></i>
+                <h5 class="text-sm font-bold text-gray-900">Compromiso</h5>
+              </div>
+              <!-- Valor 8 -->
+              <div
+                class="p-4 bg-white border border-gray-200/80 text-center hover:border-brand-petroleo transition-colors">
+                <i class="w-6 h-6 mx-auto mb-2 text-brand-oliva" data-lucide="hard-hat"></i>
+                <h5 class="text-sm font-bold text-gray-900">Seguridad</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ========================================================= -->
+  <!-- 7. ¿POR QUÉ CONTRATAR A RMG? (CONSTRUIMOS SOBRE LA CONFIANZA) -->
+  <!-- ========================================================= -->
+  <section class="py-28 bg-brand-grayLight relative border-y border-brand-grayBorder">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <!-- Section Header -->
+      <div class="max-w-3xl mb-16">
+        <div class="flex items-center gap-3 text-brand-oliva font-semibold text-xs tracking-widest uppercase mb-3">
+          <span class="w-8 h-[2px] bg-brand-petroleo"></span>
+          Ventajas y Metodología
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 tracking-tight mb-3">
+          Construimos sobre la confianza
+        </h2>
+        <p class="text-lg sm:text-xl text-brand-petroleo font-medium">
+          Nuestro compromiso comienza antes de colocar el primer bloque.
+        </p>
+      </div>
+      <!-- Combined Layout: Left side 6 items, Right side realistic architecture & supervision photography -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- 6 Pillars of RMG Methodology (Grid 2 cols on lg) -->
+        <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Elemento 1 -->
+          <div class="bg-white p-7 border border-gray-200 hover:border-brand-petroleo transition-all duration-300">
+            <div class="w-12 h-12 bg-brand-petroleo/10 text-brand-petroleo flex items-center justify-center mb-5">
+              <i class="w-6 h-6" data-lucide="calendar-check-2"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Planificación y control de plazos</h3>
+            <p class="text-sm text-brand-grayText leading-relaxed">
+              Establecemos cronogramas de trabajo con etapas, objetivos y fechas estimadas de entrega, facilitando el
+              seguimiento de cada proyecto.
+            </p>
+          </div>
+          <!-- Elemento 2 -->
+          <div class="bg-white p-7 border border-gray-200 hover:border-brand-petroleo transition-all duration-300">
+            <div class="w-12 h-12 bg-brand-oliva/10 text-brand-oliva flex items-center justify-center mb-5">
+              <i class="w-6 h-6" data-lucide="calculator"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Presupuestos transparentes</h3>
+            <p class="text-sm text-brand-grayText leading-relaxed">
+              Presentamos presupuestos detallados que permiten conocer los costos, materiales y posibles modificaciones
+              durante la ejecución.
+            </p>
+          </div>
+          <!-- Elemento 3 -->
+          <div class="bg-white p-7 border border-gray-200 hover:border-brand-petroleo transition-all duration-300">
+            <div class="w-12 h-12 bg-brand-petroleo/10 text-brand-petroleo flex items-center justify-center mb-5">
+              <i class="w-6 h-6" data-lucide="award"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Compromiso con la calidad</h3>
+            <p class="text-sm text-brand-grayText leading-relaxed">
+              Promovemos buenas prácticas constructivas, una adecuada selección de materiales y la revisión de los
+              detalles en cada etapa.
+            </p>
+          </div>
+          <!-- Elemento 4 -->
+          <div class="bg-white p-7 border border-gray-200 hover:border-brand-petroleo transition-all duration-300">
+            <div class="w-12 h-12 bg-brand-oliva/10 text-brand-oliva flex items-center justify-center mb-5">
+              <i class="w-6 h-6" data-lucide="message-square"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Comunicación constante</h3>
+            <p class="text-sm text-brand-grayText leading-relaxed">
+              Mantenemos a nuestros clientes informados sobre los avances, decisiones y situaciones relevantes de sus
+              proyectos.
+            </p>
+          </div>
+          <!-- Elemento 5 -->
+          <div class="bg-white p-7 border border-gray-200 hover:border-brand-petroleo transition-all duration-300">
+            <div class="w-12 h-12 bg-brand-petroleo/10 text-brand-petroleo flex items-center justify-center mb-5">
+              <i class="w-6 h-6" data-lucide="sliders"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Soluciones personalizadas</h3>
+            <p class="text-sm text-brand-grayText leading-relaxed">
+              Adaptamos cada proyecto a las necesidades, preferencias, objetivos y presupuesto de nuestros clientes.
+            </p>
+          </div>
+          <!-- Elemento 6 -->
+          <div class="bg-white p-7 border border-gray-200 hover:border-brand-petroleo transition-all duration-300">
+            <div class="w-12 h-12 bg-brand-oliva/10 text-brand-oliva flex items-center justify-center mb-5">
+              <i class="w-6 h-6" data-lucide="clipboard-check"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Supervisión y seguimiento</h3>
+            <p class="text-sm text-brand-grayText leading-relaxed">
+              Coordinamos y supervisamos las diferentes etapas de la obra para procurar una ejecución organizada y
+              conforme a lo planificado.
+            </p>
+          </div>
+        </div>
+        <!-- Right Side: Architectural Professionalism Showcase (Realistic Photo + Engineering Badge) -->
+        <div class="lg:col-span-5 flex flex-col space-y-6">
+          <div class="relative bg-white border border-gray-300 p-2 shadow-sm">
+            <img alt="Supervisión técnica de obras en campo" class="w-full h-[460px] object-cover"
+              src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg" />
+            <div
+              class="absolute bottom-6 left-6 right-6 bg-brand-navBg/95 backdrop-blur-sm p-6 text-white border-l-4 border-brand-petroleo">
+              <p class="text-xs uppercase tracking-widest text-brand-olivaLight font-semibold mb-1">Rigor en cada etapa
+              </p>
+              <h4 class="text-base font-bold">Dirección facultativa y control in situ</h4>
+              <p class="text-xs text-gray-300 mt-2 font-light">Supervisamos exhaustivamente las armaduras, hormigonados
+                y acabados para garantizar la durabilidad patrimonial de su edificación.</p>
+            </div>
+          </div>
+          <div class="bg-white p-6 border border-gray-200 flex items-center gap-4">
+            <div
+              class="w-10 h-10 rounded-full bg-brand-petroleo/10 text-brand-petroleo flex items-center justify-center flex-shrink-0">
+              <i class="w-5 h-5" data-lucide="file-check"></i>
+            </div>
+            <p class="text-xs text-gray-700 leading-normal">
+              Cumplimiento estricto del reglamento dominicano de construcción y normas sismorresistentes R-001.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ========================================================= -->
+  <!-- 8. NUESTRA METODOLOGÍA DE TRABAJO -->
+  <!-- ========================================================= -->
+  <section class="py-24 bg-white relative" id="metodologia">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-20">
+        <div
+          class="inline-flex items-center gap-3 text-brand-oliva font-semibold text-xs tracking-widest uppercase mb-3">
+          <span class="w-6 h-[2px] bg-brand-petroleo"></span>
+          Proceso Paso a Paso
+          <span class="w-6 h-[2px] bg-brand-petroleo"></span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 tracking-tight">
+          De la idea a la realidad
+        </h2>
+        <p class="text-base text-brand-grayText mt-4 font-normal">
+          Un flujo de trabajo lineal y estructurado para materializar proyectos sin sorpresas ni sobrecostos.
+        </p>
+      </div>
+      <!-- Horizontal Timeline (5 Stages with numbers and minimal icons, no photos) -->
+      <div class="relative">
+        <!-- Connecting Line for Desktop -->
+        <div class="hidden lg:block absolute top-10 left-[8%] right-[8%] h-[2px] bg-gray-200 z-0"></div>
+        <!-- 5 Steps -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 relative z-10">
+          <!-- Etapa 1 -->
+          <div class="flex flex-col items-center text-center group">
+            <div
+              class="w-20 h-20 bg-white border-2 border-brand-petroleo text-brand-petroleo flex items-center justify-center mb-6 group-hover:bg-brand-petroleo group-hover:text-white transition-all duration-300 shadow-sm">
+              <span class="font-serif text-xl font-bold">01</span>
+            </div>
+            <div
+              class="w-8 h-8 rounded-full bg-brand-grayLight text-brand-grayText flex items-center justify-center mb-3">
+              <i class="w-4 h-4" data-lucide="coffee"></i>
+            </div>
+            <h3 class="text-base font-bold text-gray-900 mb-2">Consulta inicial</h3>
+            <p class="text-xs text-brand-grayText leading-relaxed">
+              Conocemos las necesidades, ideas, expectativas y presupuesto del cliente.
+            </p>
+          </div>
+          <!-- Etapa 2 -->
+          <div class="flex flex-col items-center text-center group">
+            <div
+              class="w-20 h-20 bg-white border-2 border-brand-oliva text-brand-oliva flex items-center justify-center mb-6 group-hover:bg-brand-oliva group-hover:text-white transition-all duration-300 shadow-sm">
+              <span class="font-serif text-xl font-bold">02</span>
+            </div>
+            <div
+              class="w-8 h-8 rounded-full bg-brand-grayLight text-brand-grayText flex items-center justify-center mb-3">
+              <i class="w-4 h-4" data-lucide="file-search"></i>
+            </div>
+            <h3 class="text-base font-bold text-gray-900 mb-2">Evaluación y propuesta</h3>
+            <p class="text-xs text-brand-grayText leading-relaxed">
+              Analizamos la viabilidad del proyecto y presentamos una propuesta.
+            </p>
+          </div>
+          <!-- Etapa 3 -->
+          <div class="flex flex-col items-center text-center group">
+            <div
+              class="w-20 h-20 bg-white border-2 border-brand-petroleo text-brand-petroleo flex items-center justify-center mb-6 group-hover:bg-brand-petroleo group-hover:text-white transition-all duration-300 shadow-sm">
+              <span class="font-serif text-xl font-bold">03</span>
+            </div>
+            <div
+              class="w-8 h-8 rounded-full bg-brand-grayLight text-brand-grayText flex items-center justify-center mb-3">
+              <i class="w-4 h-4" data-lucide="pen-tool"></i>
+            </div>
+            <h3 class="text-base font-bold text-gray-900 mb-2">Diseño y planificación</h3>
+            <p class="text-xs text-brand-grayText leading-relaxed">
+              Definimos planos, materiales, presupuesto y cronograma.
+            </p>
+          </div>
+          <!-- Etapa 4 -->
+          <div class="flex flex-col items-center text-center group">
+            <div
+              class="w-20 h-20 bg-white border-2 border-brand-oliva text-brand-oliva flex items-center justify-center mb-6 group-hover:bg-brand-oliva group-hover:text-white transition-all duration-300 shadow-sm">
+              <span class="font-serif text-xl font-bold">04</span>
+            </div>
+            <div
+              class="w-8 h-8 rounded-full bg-brand-grayLight text-brand-grayText flex items-center justify-center mb-3">
+              <i class="w-4 h-4" data-lucide="hammer"></i>
+            </div>
+            <h3 class="text-base font-bold text-gray-900 mb-2">Ejecución y supervisión</h3>
+            <p class="text-xs text-brand-grayText leading-relaxed">
+              Desarrollamos el proyecto y supervisamos sus diferentes etapas.
+            </p>
+          </div>
+          <!-- Etapa 5 -->
+          <div class="flex flex-col items-center text-center group">
+            <div
+              class="w-20 h-20 bg-white border-2 border-brand-petroleo text-brand-petroleo flex items-center justify-center mb-6 group-hover:bg-brand-petroleo group-hover:text-white transition-all duration-300 shadow-sm">
+              <span class="font-serif text-xl font-bold">05</span>
+            </div>
+            <div
+              class="w-8 h-8 rounded-full bg-brand-grayLight text-brand-grayText flex items-center justify-center mb-3">
+              <i class="w-4 h-4" data-lucide="key"></i>
+            </div>
+            <h3 class="text-base font-bold text-gray-900 mb-2">Entrega del proyecto</h3>
+            <p class="text-xs text-brand-grayText leading-relaxed">
+              Realizamos las revisiones finales y formalizamos la entrega.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ========================================================= -->
+  <!-- 9. LLAMADO A LA ACCIÓN (CTA) -->
+  <!-- ========================================================= -->
+  <section class="py-24 bg-brand-petroleo text-white relative overflow-hidden">
+    <!-- Subtle Architectural grid accents in background -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <div class="max-w-[1440px] h-full mx-auto grid grid-cols-6 border-x border-white">
+        <div class="border-r border-white"></div>
+        <div class="border-r border-white"></div>
+        <div class="border-r border-white"></div>
+        <div class="border-r border-white"></div>
+        <div class="border-r border-white"></div>
+      </div>
+    </div>
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+      <span class="inline-block text-xs uppercase tracking-[0.2em] font-semibold text-brand-olivaLight mb-4">
+        • Robles Magnova Group •
+      </span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
+        Tu próximo gran proyecto comienza aquí
+      </h2>
+      <p class="text-base sm:text-xl text-white/90 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+        Cuéntanos tu idea y trabajemos juntos para hacerla realidad.
+      </p>
+      <div>
+        <a class="inline-flex items-center justify-center px-10 py-4 bg-white text-brand-petroleo hover:bg-gray-100 font-bold text-sm tracking-wider uppercase transition-all duration-300 shadow-xl hover:shadow-2xl"
+          href="#contacto">
+          Cotizar mi proyecto
+          <i class="w-4 h-4 ml-2" data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- ========================================================= -->
+  <!-- 10. SECCIÓN DE CONTACTO -->
+  <!-- ========================================================= -->
+  <section class="py-28 bg-[#F8F9FA] relative" id="contacto">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <!-- Section Header -->
+      <div class="max-w-2xl mb-16">
+        <div class="flex items-center gap-3 text-brand-oliva font-semibold text-xs tracking-widest uppercase mb-3">
+          <span class="w-8 h-[2px] bg-brand-petroleo"></span>
+          Canal Directo
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 tracking-tight mb-4">
+          Hablemos de tu próximo proyecto
+        </h2>
+        <p class="text-base sm:text-lg text-brand-grayText">
+          Complete el formulario o visite nuestras oficinas corporativas. Nuestro equipo responderá en menos de 24 horas
+          laborables.
+        </p>
+      </div>
+      <!-- Two equal columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <!-- Columna Izquierda: Formulario de Contacto -->
+        <div class="bg-white p-8 sm:p-10 border border-gray-200 shadow-sm">
+          <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+            <i class="w-5 h-5 text-brand-petroleo" data-lucide="mail"></i>
+            Formulario de contacto
+          </h3>
+          <form class="space-y-6" id="contactForm" onsubmit="handleFormSubmit(event)">
+            <!-- Nombre Completo -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-2" for="nombre">
+                Nombre completo <span class="text-red-500">*</span>
+              </label>
+              <input
+                class="w-full px-4 py-3 bg-[#FAFBFB] border border-gray-300 focus:border-brand-petroleo focus:bg-white focus:outline-none text-sm transition-colors"
+                id="nombre" name="nombre" placeholder="Ej. Ing. Roberto Mendoza" required="" type="text" />
+            </div>
+            <!-- Grid: Correo y Teléfono -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-2" for="email">
+                  Correo electrónico <span class="text-red-500">*</span>
+                </label>
+                <input
+                  class="w-full px-4 py-3 bg-[#FAFBFB] border border-gray-300 focus:border-brand-petroleo focus:bg-white focus:outline-none text-sm transition-colors"
+                  id="email" name="email" placeholder="roberto@empresa.com" required="" type="email" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-2" for="telefono">
+                  Número de teléfono <span class="text-red-500">*</span>
+                </label>
+                <input
+                  class="w-full px-4 py-3 bg-[#FAFBFB] border border-gray-300 focus:border-brand-petroleo focus:bg-white focus:outline-none text-sm transition-colors"
+                  id="telefono" name="telefono" placeholder="+1 (809) 000-0000" required="" type="tel" />
+              </div>
+            </div>
+            <!-- Selector: Servicio de interés -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-2" for="servicio">
+                Servicio de interés <span class="text-red-500">*</span>
+              </label>
+              <select
+                class="w-full px-4 py-3 bg-[#FAFBFB] border border-gray-300 focus:border-brand-petroleo focus:bg-white focus:outline-none text-sm transition-colors text-gray-700"
+                id="servicio" name="servicio" required="">
+                <option disabled="" selected="" value="">Seleccione el servicio requerido</option>
+                <option value="Construcción residencial">Construcción residencial</option>
+                <option value="Construcción comercial">Construcción comercial</option>
+                <option value="Obras civiles e infraestructura">Obras civiles e infraestructura</option>
+                <option value="Diseño arquitectónico">Diseño arquitectónico</option>
+                <option value="Remodelaciones y ampliaciones">Remodelaciones y ampliaciones</option>
+                <option value="Gestión y supervisión de proyectos">Gestión y supervisión de proyectos</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+            <!-- Descripción del proyecto -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-2" for="descripcion">
+                Descripción del proyecto <span class="text-red-500">*</span>
+              </label>
+              <textarea
+                class="w-full px-4 py-3 bg-[#FAFBFB] border border-gray-300 focus:border-brand-petroleo focus:bg-white focus:outline-none text-sm transition-colors resize-y"
+                id="descripcion" name="descripcion"
+                placeholder="Indique ubicación aproximada, metros cuadrados estimados, requerimientos especiales y fechas previstas..."
+                required="" rows="4"></textarea>
+            </div>
+            <!-- Botón de Envío -->
+            <div>
+              <button
+                class="w-full py-4 bg-brand-petroleo hover:bg-brand-petroleoHover text-white font-bold text-sm tracking-wider uppercase transition-all duration-300 shadow flex items-center justify-center gap-2"
+                type="submit">
+                <span>Enviar solicitud</span>
+                <i class="w-4 h-4" data-lucide="send"></i>
+              </button>
+            </div>
+            <p class="hidden text-xs text-brand-petroleo font-semibold text-center bg-brand-petroleo/10 py-2"
+              id="formStatus">
+              ¡Solicitud recibida correctamente! Nos pondremos en contacto a la brevedad.
+            </p>
+          </form>
+        </div>
+        <!-- Columna Derecha: Ubicación e Información de Contacto -->
+        <div class="space-y-6">
+          <!-- Interactive Map Container (Santo Domingo / Punta Cana, Dominican Republic) -->
+          <div class="bg-white border border-gray-200 p-2 shadow-sm">
+            <div class="w-full h-[320px] bg-gray-200 relative overflow-hidden">
+              <iframe allowfullscreen="" class="w-full h-full border-0" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d121059.04360645607!2d-69.9888998811162!3d18.48019208034509!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8eaf89f1107ea5ab%3A0xd6c587b82715c164!2sSanto%20Domingo%2C%20Rep%C3%BAblica%20Dominicana!5e0!3m2!1ses!2s!4v1700000000000!5m2!1ses!2s">
+              </iframe>
+              <div
+                class="absolute top-3 left-3 bg-brand-navBg text-white px-3 py-1 text-[11px] font-semibold tracking-wider uppercase shadow">
+                Oficina Central • República Dominicana
+              </div>
+            </div>
+          </div>
+          <!-- Informaciones de Contacto (Identificadas como provisionales) -->
+          <div class="bg-white p-8 border border-gray-200 shadow-sm space-y-5">
+            <div class="border-b border-gray-100 pb-3 flex items-center justify-between">
+              <h4 class="text-base font-bold text-gray-900">Datos Corporativos</h4>
+              <span
+                class="text-[10px] text-gray-500 uppercase tracking-widest bg-gray-100 px-2 py-0.5 font-medium">Información
+                provisional</span>
+            </div>
+            <!-- Dirección -->
+            <div class="flex items-start gap-4">
+              <div
+                class="w-9 h-9 bg-brand-petroleo/10 text-brand-petroleo flex items-center justify-center flex-shrink-0">
+                <i class="w-5 h-5" data-lucide="map-pin"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase font-semibold text-gray-500">Dirección de la oficina</p>
+                <p class="text-sm font-medium text-gray-900 mt-0.5">Av. Winston Churchill #1099, Torre Corporativa
+                  Acrópolis, Piso 14, Piantini, Santo Domingo, República Dominicana</p>
+              </div>
+            </div>
+            <!-- Teléfono -->
+            <div class="flex items-start gap-4">
+              <div class="w-9 h-9 bg-brand-oliva/10 text-brand-oliva flex items-center justify-center flex-shrink-0">
+                <i class="w-5 h-5" data-lucide="phone"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase font-semibold text-gray-500">Número de teléfono</p>
+                <p class="text-sm font-medium text-gray-900 mt-0.5">+1 (809) 555-0198 / +1 (829) 555-0199</p>
+              </div>
+            </div>
+            <!-- Correo electrónico -->
+            <div class="flex items-start gap-4">
+              <div
+                class="w-9 h-9 bg-brand-petroleo/10 text-brand-petroleo flex items-center justify-center flex-shrink-0">
+                <i class="w-5 h-5" data-lucide="at-sign"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase font-semibold text-gray-500">Correo electrónico</p>
+                <p class="text-sm font-medium text-gray-900 mt-0.5">contacto@roblesmagnovagroup.com</p>
+                <p class="text-xs text-gray-500">cotizaciones@roblesmagnovagroup.com</p>
+              </div>
+            </div>
+            <!-- Horario de atención -->
+            <div class="flex items-start gap-4">
+              <div class="w-9 h-9 bg-brand-oliva/10 text-brand-oliva flex items-center justify-center flex-shrink-0">
+                <i class="w-5 h-5" data-lucide="clock"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase font-semibold text-gray-500">Horario de atención</p>
+                <p class="text-sm font-medium text-gray-900 mt-0.5">Lunes a Viernes: 8:00 AM - 6:00 PM</p>
+                <p class="text-xs text-gray-600">Sábados: 9:00 AM - 1:00 PM (Supervisión previa cita)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ========================================================= -->
+  <!-- 11. FOOTER -->
+  <!-- ========================================================= -->
+  <footer class="bg-brand-footerBg text-white pt-20 pb-12 border-t border-brand-olivaDark">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <!-- 4 Columns Distribution -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16 border-b border-white/10">
+        <!-- Columna 1: Empresa -->
+        <div>
+          <!-- Logo Footer -->
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-9 h-9 flex-shrink-0">
+              <svg class="w-full h-full" fill="none" viewbox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <rect fill="#016E70" height="120" rx="4" width="120"></rect>
+                <path
+                  d="M26 94V26H64C78 26 86 34 86 46C86 56 80 63 70 66L92 94H74L54 68H42V94H26ZM42 54H62C69 54 73 50 73 45C73 40 69 38 62 38H42V54Z"
+                  fill="#FFFFFF"></path>
+                <path d="M52 38C58 28 66 22 78 22C88 22 96 28 98 38L92 50C88 42 84 36 78 36C70 36 64 44 60 54L52 38Z"
+                  fill="#AEB737"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="text-white font-bold text-base tracking-tight">ROBLES <span
+                  class="text-brand-olivaLight font-medium">MAGNOVA</span></div>
+              <div class="text-[9px] tracking-[0.2em] text-gray-300 font-light uppercase">GROUP • RMG</div>
+            </div>
+          </div>
+          <p class="text-xs text-gray-300 leading-relaxed font-light mb-6">
+            Empresa constructora y de ingeniería en República Dominicana, dedicada al desarrollo de proyectos
+            residenciales, comerciales e industriales bajo estrictos estándares de calidad, planificación y
+            transparencia.
+          </p>
+          <div class="flex items-center gap-3">
+            <span class="text-[11px] font-semibold text-brand-olivaLight uppercase tracking-wider">RNC:</span>
+            <span class="text-xs text-gray-300 font-mono">1-32-84920-1 (Prov.)</span>
+          </div>
+        </div>
+        <!-- Columna 2: Navegación -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-6 pb-2 border-b border-white/10">
+            Navegación
+          </h4>
+          <ul class="space-y-3 text-xs text-gray-300 font-light">
+            <li><a class="hover:text-white transition-colors flex items-center gap-2" href="#inicio"><i
+                  class="w-3.5 h-3.5 text-brand-olivaLight" data-lucide="chevron-right"></i> Inicio</a></li>
+            <li><a class="hover:text-white transition-colors flex items-center gap-2" href="#servicios"><i
+                  class="w-3.5 h-3.5 text-brand-olivaLight" data-lucide="chevron-right"></i> Servicios</a></li>
+            <li><a class="hover:text-white transition-colors flex items-center gap-2" href="#galeria"><i
+                  class="w-3.5 h-3.5 text-brand-olivaLight" data-lucide="chevron-right"></i> Galería</a></li>
+            <li><a class="hover:text-white transition-colors flex items-center gap-2" href="#nosotros"><i
+                  class="w-3.5 h-3.5 text-brand-olivaLight" data-lucide="chevron-right"></i> Nosotros</a></li>
+            <li><a class="hover:text-white transition-colors flex items-center gap-2" href="#metodologia"><i
+                  class="w-3.5 h-3.5 text-brand-olivaLight" data-lucide="chevron-right"></i> Metodología</a></li>
+            <li><a class="hover:text-white transition-colors flex items-center gap-2" href="#contacto"><i
+                  class="w-3.5 h-3.5 text-brand-olivaLight" data-lucide="chevron-right"></i> Contacto y Cotización</a>
+            </li>
+          </ul>
+        </div>
+        <!-- Columna 3: Servicios -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-6 pb-2 border-b border-white/10">
+            Servicios
+          </h4>
+          <ul class="space-y-3 text-xs text-gray-300 font-light">
+            <li><a class="hover:text-white transition-colors" href="#servicios">Construcción residencial</a></li>
+            <li><a class="hover:text-white transition-colors" href="#servicios">Construcción comercial</a></li>
+            <li><a class="hover:text-white transition-colors" href="#servicios">Obras civiles e infraestructura</a></li>
+            <li><a class="hover:text-white transition-colors" href="#servicios">Diseño arquitectónico</a></li>
+            <li><a class="hover:text-white transition-colors" href="#servicios">Remodelaciones y ampliaciones</a></li>
+            <li><a class="hover:text-white transition-colors" href="#servicios">Gestión y supervisión de proyectos</a>
+            </li>
+          </ul>
+        </div>
+        <!-- Columna 4: Contacto y Redes -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-6 pb-2 border-b border-white/10">
+            Contacto
+          </h4>
+          <div class="space-y-3 text-xs text-gray-300 font-light mb-6">
+            <p class="flex items-start gap-2">
+              <i class="w-4 h-4 text-brand-olivaLight flex-shrink-0 mt-0.5" data-lucide="map-pin"></i>
+              <span>Santo Domingo, República Dominicana</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <i class="w-4 h-4 text-brand-olivaLight flex-shrink-0" data-lucide="phone"></i>
+              <span>+1 (809) 555-0198</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <i class="w-4 h-4 text-brand-olivaLight flex-shrink-0" data-lucide="mail"></i>
+              <span>contacto@roblesmagnovagroup.com</span>
+            </p>
+          </div>
+          <!-- Redes Sociales -->
+          <div class="flex items-center gap-3">
+            <a class="w-9 h-9 bg-white/5 hover:bg-brand-petroleo flex items-center justify-center text-white transition-colors"
+              href="https://instagram.com" rel="noopener noreferrer" target="_blank" title="Instagram">
+              <i class="w-4 h-4" data-lucide="instagram"></i>
+            </a>
+            <a class="w-9 h-9 bg-white/5 hover:bg-brand-petroleo flex items-center justify-center text-white transition-colors"
+              href="https://linkedin.com" rel="noopener noreferrer" target="_blank" title="LinkedIn">
+              <i class="w-4 h-4" data-lucide="linkedin"></i>
+            </a>
+            <a class="w-9 h-9 bg-white/5 hover:bg-brand-petroleo flex items-center justify-center text-white transition-colors"
+              href="https://facebook.com" rel="noopener noreferrer" target="_blank" title="Facebook">
+              <i class="w-4 h-4" data-lucide="facebook"></i>
+            </a>
+            <a class="w-9 h-9 bg-white/5 hover:bg-brand-petroleo flex items-center justify-center text-white transition-colors"
+              href="https://youtube.com" rel="noopener noreferrer" target="_blank" title="YouTube">
+              <i class="w-4 h-4" data-lucide="youtube"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Footer Bottom Copyright & Compliance -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 font-light gap-4">
+        <p>© 2025 Robles Magnova Group (RMG). Todos los derechos reservados.</p>
+        <div class="flex items-center gap-6">
+          <a class="hover:text-white transition-colors" href="#">Términos de Servicio</a>
+          <span class="text-white/20">•</span>
+          <a class="hover:text-white transition-colors" href="#">Política de Privacidad</a>
+          <span class="text-white/20">•</span>
+          <span class="text-brand-olivaLight font-medium">República Dominicana</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- ========================================================= -->
+  <!-- 12. BOTÓN FLOTANTE DE WHATSAPP -->
+  <!-- ========================================================= -->
+  <a aria-label="Contactar por WhatsApp"
+    class="fixed bottom-6 right-6 z-40 bg-[#25D366] hover:bg-[#20ba59] text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group"
+    href="https://wa.me/18095550198?text=Hola,%20quisiera%20solicitar%20información%20y%20una%20cotización%20con%20Robles%20Magnova%20Group."
+    rel="noopener noreferrer" target="_blank">
+    <svg class="w-6 h-6 fill-current" viewbox="0 0 24 24">
+      <path
+        d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.586 1.776.84 2.8.84 3.18 0 5.767-2.587 5.768-5.766.001-3.181-2.586-5.767-5.772-5.767zm0 10.377c-.902 0-1.636-.25-2.422-.727l-.439-.265-1.579.414.421-1.539-.289-.461c-.559-.893-.847-1.67-.846-2.599.001-2.54 2.066-4.605 4.606-4.605 2.541 0 4.608 2.067 4.607 4.606-.001 2.54-2.067 4.606-4.607 4.606zm3.322-3.468c-.182-.091-1.077-.532-1.243-.593-.166-.061-.287-.091-.408.091s-.469.593-.575.714c-.106.121-.212.136-.394.045s-.77-.284-1.467-.905c-.543-.484-.909-1.082-1.016-1.264s-.011-.281.08-.371c.082-.082.182-.212.273-.318.091-.106.121-.182.182-.303.061-.121.03-.227-.015-.318s-.408-1.001-.56-1.371c-.147-.359-.297-.31-.408-.316l-.348-.006c-.121 0-.318.045-.485.227s-.637.622-.637 1.517c0 .895.652 1.76 1.743 2.851 1.091 1.091 2.578 1.956 3.824 2.378.834.283 1.253.284 1.701.218.497-.074 1.524-.623 1.737-1.226.212-.603.212-1.12.148-1.226-.063-.105-.244-.166-.426-.257zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.176L2 22l4.982-1.306A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.25c-1.637 0-3.155-.472-4.436-1.289l-.317-.201-3.29.863.878-3.208-.22-.35C3.766 14.73 3.25 13.418 3.25 12c0-4.825 3.925-8.75 8.75-8.75s8.75 3.925 8.75 8.75-3.925 8.75-8.75 8.75z">
+      </path>
+    </svg>
+    <span
+      class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-500 ease-in-out font-medium text-xs pl-0 group-hover:pl-2">
+      WhatsApp RMG
+    </span>
+  </a>
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC & INTERACTIONS -->
+  <!-- ========================================================= -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Gallery Modal Lightbox Logic
+    const modal = document.getElementById('galleryModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+
+    function openModal(imgUrl, title, desc) {
+      modalImg.src = imgUrl;
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+      modal.classList.remove('hidden');
+      modal.classList.add('modal-active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('modal-active');
+      document.body.style.overflow = 'auto';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    // Contact Form Demo Submission Handler
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      status.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => {
+        status.classList.add('hidden');
+      }, 5000);
+    }
+
+    // Header Scroll Visual Effect
+    const header = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        header.classList.add('shadow-md');
+      } else {
+        header.classList.remove('shadow-md');
+      }
+    });
+  </script>
+</body>
+
+</html>
